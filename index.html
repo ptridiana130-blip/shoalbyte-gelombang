@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShoalByte Gelombang &amp; Mitigasi — Retro Futurism Wave Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Silkscreen', 'Minecraftia', 'monospace'],
+            display: ['"Press Start 2P"', 'Silkscreen', 'Minecraftia', 'monospace'],
+            mono: ['Silkscreen', 'Minecraftia', 'monospace'],
+          },
+          colors: {
+            ocean: {
+              950: '#050c47',
+              900: '#071163',
+              800: '#0a1680',
+              700: '#1224a8',
+              600: '#2743c9',
+              500: '#4a6be0',
+              400: '#93b2f8',
+            },
+            skyretro: {
+              DEFAULT: '#93b2f8',
+              light: '#c7d8fc',
+            },
+            butter: {
+              DEFAULT: '#fbedb0',
+              soft: '#fdf5d4',
+            },
+            pastel: {
+              orange: '#f1b94c',
+              deep: '#d8951c',
+            },
+            blanc: '#fcfdff',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Minecraftia';
+      src: url('Minecraftia-Regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Silkscreen', 'Minecraftia', monospace;
+    }
+
+    :root {
+      --bleu-ocean: #0a1680;
+      --bleu-ciel: #93b2f8;
+      --butter-yellow: #fbedb0;
+      --orange-pastel: #f1b94c;
+      --blanc-casse: #fcfdff;
+    }
+
+    body {
+      font-family: 'Silkscreen', 'Minecraftia', monospace;
+      background-color: var(--blanc-casse);
+      color: var(--bleu-ocean);
+      overflow-x: hidden;
+      margin: 0;
+      line-height: 1.75;
+      background-image:
+        linear-gradient(to right, rgba(10, 22, 128, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 22, 128, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(252, 253, 255, 0.91), rgba(147, 178, 248, 0.22)),
+        url('bg-tsunami.jpg.jpg');
+      background-position: 0 0, 0 0, center center, center center;
+      background-size: 32px 32px, 32px 32px, cover, cover;
+      background-attachment: fixed, fixed, fixed, fixed;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Press Start 2P', 'Silkscreen', 'Minecraftia', monospace;
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+    }
+
+    p {
+      line-height: 1.8;
+    }
+
+    .full-span-container {
+      width: 100%;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .full-span-container {
+        padding-left: 3.5rem;
+        padding-right: 3.5rem;
+      }
+    }
+
+    .retro-panel {
+      background-color: rgba(252, 253, 255, 0.96);
+      border: 2px solid var(--bleu-ocean);
+      box-shadow: 6px 6px 0px var(--bleu-ciel);
+      border-radius: 18px;
+    }
+
+    .retro-panel-warm {
+      background-color: rgba(252, 253, 255, 0.96);
+      border: 2px solid var(--bleu-ocean);
+      box-shadow: 6px 6px 0px var(--orange-pastel);
+      border-radius: 18px;
+    }
+
+    .retro-panel-butter {
+      background-color: var(--butter-yellow);
+      border: 2px solid var(--bleu-ocean);
+      box-shadow: 5px 5px 0px var(--bleu-ocean);
+      border-radius: 16px;
+    }
+
+    .retro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      border: 2px solid var(--bleu-ocean);
+      background-color: var(--butter-yellow);
+      color: var(--bleu-ocean);
+      font-family: 'Silkscreen', 'Minecraftia', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .retro-btn {
+      border: 2px solid var(--bleu-ocean);
+      box-shadow: 3px 3px 0px var(--bleu-ocean);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .retro-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--bleu-ocean);
+    }
+
+    .retro-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--bleu-ocean);
+    }
+
+    .hero-retro-bg {
+      background-color: var(--bleu-ocean);
+      background-image:
+        linear-gradient(to right, rgba(251, 237, 176, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 237, 176, 0.055) 1px, transparent 1px),
+        linear-gradient(115deg, rgba(5, 12, 71, 0.86) 0%, rgba(10, 22, 128, 0.72) 55%, rgba(7, 17, 99, 0.82) 100%),
+        url('bg-tsunami.jpg.jpg');
+      background-position: 0 0, 0 0, center center, center center;
+      background-size: 36px 36px, 36px 36px, cover, cover;
+    }
+
+    .tsunami-flow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-items: stretch;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    @media (min-width: 960px) {
+      .tsunami-flow-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+        gap: 28px;
+      }
+
+      .tsunami-side-panel {
+        position: sticky;
+        top: 84px;
+        height: fit-content;
+      }
+    }
+
+    .tsunami-steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .tsunami-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      width: 100%;
+      min-width: 0;
+      padding: 18px 22px;
+      border-radius: 16px;
+      border: 2px solid var(--bleu-ocean);
+      background-color: rgba(252, 253, 255, 0.96);
+      box-shadow: 4px 4px 0px var(--bleu-ciel);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tsunami-step-card:hover {
+      background-color: var(--butter-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--orange-pastel);
+    }
+
+    .tsunami-step-card.is-active {
+      background-color: var(--butter-yellow);
+      box-shadow: 5px 5px 0px var(--bleu-ocean);
+    }
+
+    .tsunami-step-num {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--bleu-ocean);
+      background-color: var(--bleu-ciel);
+      color: var(--bleu-ocean);
+      font-family: 'Press Start 2P', 'Silkscreen', 'Minecraftia', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .tsunami-step-card.is-active .tsunami-step-num {
+      background-color: var(--bleu-ocean);
+      color: var(--butter-yellow);
+    }
+
+    .tsunami-step-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .tsunami-step-title {
+      font-family: 'Silkscreen', 'Minecraftia', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bleu-ocean);
+      margin: 0 0 6px 0;
+      line-height: 1.45;
+      white-space: normal;
+      word-break: normal;
+    }
+
+    .tsunami-step-desc {
+      font-size: 13px;
+      color: #1e2d8c;
+      margin: 0;
+      line-height: 1.7;
+      white-space: normal;
+      word-break: normal;
+    }
+
+    .tsunami-step-connector {
+      text-align: center;
+      font-family: 'Silkscreen', 'Minecraftia', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bleu-ocean);
+      line-height: 1.1;
+      user-select: none;
+    }
+
+    .tsunami-illustration-box {
+      width: 100%;
+      min-height: 440px;
+      height: 100%;
+      min-width: 0;
+      border-radius: 20px;
+      background-color: var(--bleu-ocean);
+      border: 2px solid var(--bleu-ocean);
+      box-shadow: 6px 6px 0px var(--orange-pastel);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tsunami-illustration-frame {
+      width: 100%;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #071269;
+      border: 2px solid var(--bleu-ciel);
+    }
+
+    .tsunami-illustration-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+    }
+
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].lab-slider::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--bleu-ciel);
+      border: 1.5px solid var(--bleu-ocean);
+    }
+
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: var(--bleu-ocean);
+      border: 2.5px solid var(--butter-yellow);
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      box-shadow: 2px 2px 0px var(--bleu-ocean);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background-color: var(--orange-pastel);
+    }
+
+    input[type="range"].coral-slider::-webkit-slider-thumb {
+      background-color: var(--orange-pastel);
+      border: 2.5px solid var(--bleu-ocean);
+    }
+
+    input[type="range"].coral-slider::-webkit-slider-thumb:hover {
+      background-color: var(--butter-yellow);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#fbedb0] selection:text-[#0a1680]">
+
+  <header class="sticky top-0 z-40 bg-[#fcfdff]/95 backdrop-blur-md border-b-2 border-[#0a1680] w-full">
+    <div class="full-span-container">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-[#0a1680] text-[#fbedb0] border-2 border-[#0a1680] shadow-[2px_2px_0px_#f1b94c] flex items-center justify-center transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 15c2.5 0 3.5-4 6.5-4s4 4 7 4 4-5 6.5-5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2 19.5c2.5 0 3.5-3 6.5-3s4 3 7 3 4-3.5 6.5-3.5" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-[#0a1680] text-xs sm:text-sm tracking-tight block leading-snug">
+              ShoalByte <span class="text-[#d8951c]">Gelombang &amp; Mitigasi</span>
+            </span>
+            <span class="font-mono text-[10px] text-[#0a1680]/80 hidden sm:block uppercase tracking-wider">Retro Futurism • Wave &amp; Early Warning Lab</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold text-[#0a1680]">
+          <a href="#alur-tsunami" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fbedb0] border border-transparent hover:border-[#0a1680] transition">Alur Terjadinya</a>
+          <a href="#materi-gelombang" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fbedb0] border border-transparent hover:border-[#0a1680] transition">Materi Gelombang</a>
+          <a href="#slot-video" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fbedb0] border border-transparent hover:border-[#0a1680] transition">Animasi Gelombang</a>
+          <a href="#lab-simulasi" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fbedb0] border border-transparent hover:border-[#0a1680] transition">Simulasi v &amp; Tinggi</a>
+          <a href="#relativitas-deteksi" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fbedb0] border border-transparent hover:border-[#0a1680] transition">Deteksi Dini</a>
+          <a href="#mitigasi-interaktif" class="px-2.5 py-1.5 rounded-lg hover:bg-[#fbedb0] border border-transparent hover:border-[#0a1680] transition">Kuis Mitigasi</a>
+        </nav>
+
+        <a href="#relativitas-deteksi" class="retro-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f1b94c] hover:bg-[#fbedb0] text-[#0a1680] text-xs font-display font-bold">
+          <span>Deteksi Dini</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero-retro-bg text-[#fcfdff] relative overflow-hidden w-full border-b-2 border-[#0a1680]">
+    <div class="full-span-container py-16 sm:py-24 lg:py-28 relative z-10">
+      <div class="space-y-6 w-full max-w-5xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fbedb0] border-2 border-[#fcfdff] text-[#0a1680] font-mono text-xs font-bold shadow-[3px_3px_0px_#f1b94c]">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#f1b94c] border border-[#0a1680] animate-ping"></span>
+          Fisika Gelombang Klasik, Sistem Deteksi Dini &amp; Mitigasi Tsunami
+        </div>
+
+        <h1 class="font-display text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.45]">
+          Dari Gelombang Air Dangkal hingga <span class="text-[#fbedb0] underline decoration-[#f1b94c] decoration-4 underline-offset-8">Sistem Deteksi Dini Tsunami</span> Berbasis Satelit
+        </h1>
+
+        <p class="text-[#fcfdff] text-sm sm:text-base font-medium leading-[1.85] max-w-3xl bg-[#071163]/85 border-2 border-[#93b2f8] border-l-[6px] border-l-[#f1b94c] rounded-r-2xl px-5 py-4 shadow-[5px_5px_0px_#93b2f8]">
+          Tsunami merambat di samudra mengikuti hukum mekanika gelombang klasik (<em>shallow-water wave</em>), sementara sistem deteksi dini tsunami di orbit mengandalkan jam atom satelit yang perlu disesuaikan karena <strong>relativitas waktu</strong> agar warga di pantai bisa mendapat peringatan lebih awal.
+        </p>
+
+        <div class="pt-3">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#fbedb0] font-bold mb-3">Jelajahi Bagian Belajar:</p>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="#alur-tsunami" class="retro-btn px-4 py-2.5 rounded-xl bg-[#93b2f8] hover:bg-[#fbedb0] text-[#0a1680] text-xs sm:text-sm font-bold">1. Alur Terjadinya</a>
+            <a href="#materi-gelombang" class="retro-btn px-4 py-2.5 rounded-xl bg-[#93b2f8] hover:bg-[#fbedb0] text-[#0a1680] text-xs sm:text-sm font-bold">2. Materi Gelombang</a>
+            <a href="#slot-video" class="retro-btn px-4 py-2.5 rounded-xl bg-[#93b2f8] hover:bg-[#fbedb0] text-[#0a1680] text-xs sm:text-sm font-bold">3. Animasi Gelombang</a>
+            <a href="#lab-simulasi" class="retro-btn px-4 py-2.5 rounded-xl bg-[#fbedb0] hover:bg-[#f1b94c] text-[#0a1680] text-xs sm:text-sm font-bold">4. Simulasi v = √(g·h)</a>
+            <a href="#relativitas-deteksi" class="retro-btn px-4 py-2.5 rounded-xl bg-[#f1b94c] hover:bg-[#fbedb0] text-[#0a1680] text-xs sm:text-sm font-bold">5. Sistem Deteksi Dini Tsunami</a>
+            <a href="#mitigasi-interaktif" class="retro-btn px-4 py-2.5 rounded-xl bg-[#93b2f8] hover:bg-[#fbedb0] text-[#0a1680] text-xs sm:text-sm font-bold">6. Kuis Mitigasi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alur-tsunami" class="py-16 sm:py-20 border-b-2 border-[#0a1680] w-full">
+    <div class="full-span-container">
+      <div class="max-w-4xl mb-10">
+        <span class="retro-pill mb-3">Bagian 1 • Proses Terjadinya Tsunami</span>
+        <h2 class="font-display text-lg sm:text-2xl font-bold text-[#0a1680] tracking-tight">Proses Terjadinya Tsunami</h2>
+        <p class="text-[#1e2d8c] mt-2.5 text-sm sm:text-base leading-relaxed">
+          Klik setiap tahapan di bawah untuk melihat ilustrasi visualnya di samping.
+        </p>
+      </div>
+
+      <div class="tsunami-flow-grid">
+        <div class="tsunami-steps-stack" id="tsunami-step-list">
+          <button type="button" data-step="0" class="tsunami-step-card tsunami-step-btn is-active">
+            <span class="tsunami-step-num">1</span>
+            <div class="tsunami-step-body">
+              <h3 class="tsunami-step-title">Terjadi gangguan di dasar laut</h3>
+              <p class="tsunami-step-desc">Gempa bumi, aktivitas vulkanik, atau longsor bawah laut menyebabkan perubahan kondisi dasar laut secara tiba-tiba.</p>
+            </div>
+          </button>
+          <div class="tsunami-step-connector" aria-hidden="true">↓</div>
+          <button type="button" data-step="1" class="tsunami-step-card tsunami-step-btn">
+            <span class="tsunami-step-num">2</span>
+            <div class="tsunami-step-body">
+              <h3 class="tsunami-step-title">Massa air laut mengalami perpindahan</h3>
+              <p class="tsunami-step-desc">Gangguan tersebut mendorong atau memindahkan massa air laut sehingga permukaan air mengalami perubahan.</p>
+            </div>
+          </button>
+          <div class="tsunami-step-connector" aria-hidden="true">↓</div>
+          <button type="button" data-step="2" class="tsunami-step-card tsunami-step-btn">
+            <span class="tsunami-step-num">3</span>
+            <div class="tsunami-step-body">
+              <h3 class="tsunami-step-title">Gelombang merambat ke berbagai arah</h3>
+              <p class="tsunami-step-desc">Perpindahan massa air menghasilkan gelombang yang membawa energi dan merambat menjauhi sumber gangguan.</p>
+            </div>
+          </button>
+          <div class="tsunami-step-connector" aria-hidden="true">↓</div>
+          <button type="button" data-step="3" class="tsunami-step-card tsunami-step-btn">
+            <span class="tsunami-step-num">4</span>
+            <div class="tsunami-step-body">
+              <h3 class="tsunami-step-title">Gelombang mencapai wilayah pantai</h3>
+              <p class="tsunami-step-desc">Ketika memasuki perairan yang lebih dangkal, gelombang melambat dan ketinggiannya dapat meningkat sehingga berpotensi menggenangi daratan.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="tsunami-side-panel">
+          <div class="tsunami-illustration-box">
+            <div class="mb-3 flex items-center justify-between">
+              <span id="active-step-pill" class="px-3 py-1 rounded-full bg-[#fbedb0] border-2 border-[#93b2f8] text-[#0a1680] text-xs font-mono font-bold">TAHAP 1</span>
+              <span class="font-mono text-[11px] text-[#93b2f8] uppercase">SYS://WAVE-FLOW</span>
+            </div>
+            <div id="tsunami-step-illustration" class="tsunami-illustration-frame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="materi-gelombang" class="py-16 sm:py-20 bg-[#93b2f8]/20 border-b-2 border-[#0a1680] w-full">
+    <div class="full-span-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-4xl">
+          <span class="retro-pill mb-3">Bagian 2 • Materi Gelombang Klasik</span>
+          <h2 class="font-display text-base sm:text-xl font-bold text-[#0a1680] tracking-tight">
+            Membaca Perilaku Gelombang Tsunami Melalui Hukum Fisika: Dari Perambatan Energi hingga Perubahan di Perairan Dangkal
+          </h2>
+          <p class="text-[#1e2d8c] mt-3 text-sm sm:text-base leading-relaxed">
+            Gelombang adalah getaran atau gangguan yang merambat dengan membawa energi tanpa memindahkan materi secara permanen. Saat gelombang merambat, partikel medium hanya bergetar di sekitar posisi keseimbangannya.
+          </p>
+        </div>
+
+        <div class="inline-flex rounded-2xl bg-[#fcfdff] p-1.5 border-2 border-[#0a1680] shadow-[4px_4px_0px_#0a1680] self-start shrink-0">
+          <button type="button" id="btn-deep-ocean" class="zone-toggle px-4 py-2 rounded-xl text-xs font-bold bg-[#0a1680] text-[#fbedb0] transition cursor-pointer">Laut Dalam</button>
+          <button type="button" id="btn-shallow-shore" class="zone-toggle px-4 py-2 rounded-xl text-xs font-bold text-[#0a1680] hover:bg-[#fbedb0] transition cursor-pointer">Perairan Dangkal &amp; Pantai</button>
+        </div>
+      </div>
+
+      <div id="zone-comparison-card" class="retro-panel p-6 sm:p-8 mb-8">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex items-center gap-2">
+              <span id="zone-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#93b2f8] border border-[#0a1680] text-[#0a1680]">KARAKTERISTIK LAUT DALAM (h besar)</span>
+            </div>
+            <h3 id="zone-heading" class="font-display text-sm sm:text-lg font-bold text-[#0a1680]">Tsunami sebagai Gelombang Mekanik &amp; Perambatan di Laut Dalam</h3>
+            <p id="zone-text" class="text-sm sm:text-base text-[#1e2d8c] leading-relaxed">
+              Tsunami termasuk gelombang mekanik karena merambat melalui air sebagai mediumnya. Gangguan di dasar laut menyebabkan perpindahan massa air dan menghasilkan gelombang yang membawa energi ke berbagai arah. Di laut dalam, gelombang ini dapat merambat sangat cepat dengan ketinggian relatif kecil.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
+            <div class="rounded-2xl bg-[#fbedb0]/65 border-2 border-[#0a1680] p-3.5">
+              <div class="text-[11px] font-mono font-bold uppercase text-[#0a1680]/80">Kecepatan (v)</div>
+              <div id="zone-speed" class="font-mono text-sm sm:text-base font-bold text-[#0a1680] mt-0.5">Sangat Cepat</div>
+            </div>
+            <div class="rounded-2xl bg-[#93b2f8]/35 border-2 border-[#0a1680] p-3.5">
+              <div class="text-[11px] font-mono font-bold uppercase text-[#0a1680]/80">Panjang Gelombang (λ)</div>
+              <div id="zone-lambda" class="font-mono text-sm sm:text-base font-bold text-[#0a1680] mt-0.5">Sangat Besar</div>
+            </div>
+            <div class="rounded-2xl bg-[#f1b94c]/35 border-2 border-[#0a1680] p-3.5">
+              <div class="text-[11px] font-mono font-bold uppercase text-[#0a1680]/80">Tinggi &amp; Shoaling</div>
+              <div id="zone-height" class="font-mono text-sm sm:text-base font-bold text-[#0a1680] mt-0.5">Relatif Kecil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="retro-panel p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#93b2f8] border-2 border-[#0a1680] text-[#0a1680] flex items-center justify-center font-mono font-bold text-sm shrink-0">1</span>
+              <h3 class="font-display font-bold text-[#0a1680] text-xs sm:text-sm">Perambatan Gelombang Tsunami</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">
+              Tsunami memiliki panjang gelombang yang sangat besar. Di laut dalam, gelombang ini dapat merambat sangat cepat dengan ketinggian relatif kecil. Ketika mendekati pantai, kedalaman laut berkurang sehingga kecepatan gelombang menurun, panjang gelombang memendek, dan ketinggiannya dapat meningkat.
+            </p>
+          </div>
+        </div>
+
+        <div class="retro-panel-warm p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#fbedb0] border-2 border-[#0a1680] text-[#0a1680] flex items-center justify-center font-mono font-bold text-sm shrink-0">2</span>
+              <h3 class="font-display font-bold text-[#0a1680] text-xs sm:text-sm">Kecepatan Gelombang Tsunami</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">Kecepatan tsunami dapat diperkirakan menggunakan persamaan gelombang air dangkal (<em>shallow-water wave</em>):</p>
+            <div class="rounded-xl bg-[#0a1680] border-2 border-[#0a1680] text-[#fbedb0] font-mono font-bold text-center py-2.5 px-3 text-base shadow-[3px_3px_0px_#f1b94c]">v = &radic;(g &middot; h)</div>
+            <div class="text-xs sm:text-sm text-[#0a1680] space-y-1">
+              <div><strong>Keterangan:</strong></div>
+              <div>&bull; <strong>v</strong> = kecepatan perambatan gelombang (m/s)</div>
+              <div>&bull; <strong>g</strong> = percepatan gravitasi bumi (m/s&sup2;)</div>
+              <div>&bull; <strong>h</strong> = kedalaman air laut (m)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="retro-panel p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#f1b94c] border-2 border-[#0a1680] text-[#0a1680] flex items-center justify-center font-mono font-bold text-sm shrink-0">3</span>
+              <h3 class="font-display font-bold text-[#0a1680] text-xs sm:text-sm">Perubahan Gelombang Ketika Mendekati Pantai</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">
+              Perubahan gelombang akibat berkurangnya kedalaman laut disebut <strong>shoaling</strong>. Hubungan kecepatan, panjang gelombang, dan frekuensi dinyatakan dengan:
+            </p>
+            <div class="rounded-xl bg-[#0a1680] border-2 border-[#0a1680] text-[#f1b94c] font-mono font-bold text-center py-2.5 px-3 text-base shadow-[3px_3px_0px_#93b2f8]">v = &lambda; f</div>
+            <div class="text-xs sm:text-sm text-[#0a1680] space-y-1">
+              <div><strong>Keterangan:</strong></div>
+              <div>&bull; <strong>v</strong> = kecepatan gelombang (m/s)</div>
+              <div>&bull; <strong>&lambda;</strong> = panjang gelombang (m)</div>
+              <div>&bull; <strong>f</strong> = frekuensi (Hz)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="slot-video" class="py-16 sm:py-20 border-b-2 border-[#0a1680] w-full">
+    <div class="full-span-container">
+      <div class="max-w-4xl mb-8">
+        <span class="retro-pill mb-3">Bagian 3 • Animasi Gelombang</span>
+        <h2 class="font-display text-lg sm:text-2xl font-bold text-[#0a1680] tracking-tight">Visualisasi Animasi Perambatan Gelombang Tsunami</h2>
+        <p class="text-[#1e2d8c] mt-2.5 text-sm sm:text-base leading-relaxed">Simak tayangan animasi proses perambatan gelombang tsunami berikut.</p>
+      </div>
+
+      <div class="retro-panel p-5 sm:p-8">
+        <div class="relative rounded-2xl overflow-hidden bg-[#0a1680] border-2 border-[#0a1680] shadow-[5px_5px_0px_#93b2f8] aspect-video w-full">
+          <iframe
+            id="gdrive-video-frame"
+            src="https://drive.google.com/file/d/1B9PRU8BWouYXsbwKMxhMFq64g0X6o2fH/preview"
+            class="w-full h-full border-0 block"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            loading="lazy"
+            title="Visualisasi Animasi Perambatan Gelombang Tsunami - ShoalByte">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab-simulasi" class="py-16 sm:py-24 bg-[#93b2f8]/15 border-b-2 border-[#0a1680] w-full">
+    <div class="full-span-container">
+      <div class="max-w-4xl mb-10">
+        <span class="retro-pill mb-3">Bagian 4 • Laboratorium Gelombang Klasik</span>
+        <h2 class="font-display text-base sm:text-xl font-bold text-[#0a1680] tracking-tight">
+          Eksperimen Kecepatan <span class="font-mono bg-[#fbedb0] border-2 border-[#0a1680] px-2 py-0.5 rounded-lg text-[#0a1680]">v = √(g · h)</span> &amp; Perbandingan Tinggi Gelombang
+        </h2>
+        <p class="text-[#1e2d8c] mt-3 text-sm sm:text-base leading-relaxed">
+          Ubah kedalaman laut (<strong>h</strong>) dengan percepatan gravitasi tetap <strong>g = 9,8 m/s²</strong> untuk melihat perubahan kecepatan gelombang, lalu geser tinggi gelombang untuk membandingkannya dengan jerapah, rumah, kapal pesiar, dan menara!
+        </p>
+      </div>
+
+      <div class="retro-panel p-5 sm:p-8 mb-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-xs sm:text-sm font-bold text-[#0a1680]">1. Pengaturan Kedalaman Laut (h)</h3>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#fbedb0] text-[#0a1680] border-2 border-[#0a1680]">g = 9,8 m/s²</span>
+            </div>
+
+            <div class="rounded-2xl bg-[#fcfdff] border-2 border-[#0a1680] p-4 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <label for="depth-slider" class="text-sm font-bold text-[#0a1680]">Kedalaman Laut (h)</label>
+                <div class="font-mono text-lg sm:text-xl font-bold text-[#0a1680]">
+                  <span id="depth-value-display">2.500</span> <span class="text-sm font-semibold">m</span>
+                </div>
+              </div>
+
+              <input id="depth-slider" type="range" min="1" max="4000" step="1" value="2500" class="w-full lab-slider" />
+
+              <div class="pt-1">
+                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0a1680]/80 mb-2">Preset Kedalaman:</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
+                  <button type="button" data-depth="5" class="depth-preset px-2.5 py-1.5 rounded-xl border-2 border-[#0a1680] bg-[#fcfdff] hover:bg-[#fbedb0] text-xs font-semibold text-[#0a1680] text-left transition cursor-pointer">5 m • Pantai Dangkal</button>
+                  <button type="button" data-depth="50" class="depth-preset px-2.5 py-1.5 rounded-xl border-2 border-[#0a1680] bg-[#fcfdff] hover:bg-[#fbedb0] text-xs font-semibold text-[#0a1680] text-left transition cursor-pointer">50 m • Landas Kontinen</button>
+                  <button type="button" data-depth="500" class="depth-preset px-2.5 py-1.5 rounded-xl border-2 border-[#0a1680] bg-[#fcfdff] hover:bg-[#fbedb0] text-xs font-semibold text-[#0a1680] text-left transition cursor-pointer">500 m • Lereng Laut</button>
+                  <button type="button" data-depth="2500" class="depth-preset px-2.5 py-1.5 rounded-xl border-2 border-[#0a1680] bg-[#fbedb0] text-xs font-bold text-[#0a1680] text-left transition cursor-pointer">2.500 m • Samudra Dalam</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#0a1680] border-2 border-[#0a1680] shadow-[4px_4px_0px_#f1b94c] text-[#fcfdff] p-4 sm:p-5 space-y-3">
+              <div class="text-xs font-mono uppercase tracking-wider text-[#fbedb0] font-bold">Perhitungan Rumus Gelombang Air Dangkal</div>
+              <div class="font-mono text-base sm:text-lg font-bold text-[#fcfdff]">v = &radic;(9,8 &times; <span id="formula-h">2500</span>)</div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="rounded-xl bg-[#fcfdff]/10 border border-[#93b2f8] p-3">
+                  <div class="text-[11px] font-mono text-[#93b2f8]">Kecepatan (m/s)</div>
+                  <div id="vel-ms-display" class="font-mono text-base sm:text-lg font-bold text-[#fbedb0] mt-0.5">156,52 m/s</div>
+                </div>
+                <div class="rounded-xl bg-[#fcfdff]/10 border border-[#f1b94c] p-3">
+                  <div class="text-[11px] font-mono text-[#fbedb0]">Kecepatan (km/jam)</div>
+                  <div id="vel-kmh-display" class="font-mono text-base sm:text-lg font-bold text-[#f1b94c] mt-0.5">563,5 km/jam</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-display text-xs sm:text-sm font-bold text-[#0a1680]">Visualisasi Perambatan Gelombang</h3>
+              <button type="button" id="toggle-wave-anim-btn" class="retro-btn px-3.5 py-1.5 rounded-xl bg-[#fbedb0] text-[#0a1680] text-xs font-bold cursor-pointer">Jeda Gerak</button>
+            </div>
+            <div class="rounded-2xl overflow-hidden border-2 border-[#0a1680] shadow-[4px_4px_0px_#93b2f8] bg-[#0a1680]">
+              <canvas id="wave-motion-canvas" width="760" height="270" class="w-full h-[250px] sm:h-[270px] block"></canvas>
+            </div>
+            <p id="wave-motion-note" class="text-xs sm:text-sm text-[#1e2d8c]">
+              Pada kedalaman 2.500 m, gelombang melaju sangat cepat (156,52 m/s) dengan puncak yang landai. Saat h mengecil ke arah pantai, kecepatannya ikut turun drastis.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="retro-panel-warm p-5 sm:p-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="font-display text-xs sm:text-sm font-bold text-[#0a1680]">2. Bandingkan Tinggi Gelombang dengan Objek Nyata</h3>
+              <button type="button" id="toggle-sweep-anim-btn" class="retro-btn px-3 py-1.5 rounded-xl bg-[#fbedb0] text-[#0a1680] text-xs font-bold cursor-pointer">Jeda / Jalan Gelombang</button>
+            </div>
+            <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">
+              Geser slider tinggi gelombang di bawah ini untuk melihat seberapa tinggi gelombang tersebut dibanding jerapah dewasa (~5,5 m), rumah (~7 m), kapal pesiar (~20 m), dan menara (~32 m).
+            </p>
+
+            <div class="rounded-2xl bg-[#fbedb0]/75 border-2 border-[#0a1680] p-4 space-y-3">
+              <div class="flex items-baseline justify-between">
+                <label for="wave-height-slider" class="text-sm font-bold text-[#0a1680]">Tinggi Gelombang (H)</label>
+                <div class="font-mono text-lg sm:text-xl font-bold text-[#0a1680]">
+                  <span id="wave-height-display">27,5</span> <span class="text-sm font-semibold">m</span>
+                </div>
+              </div>
+              <input id="wave-height-slider" type="range" min="1" max="35" step="0.5" value="27.5" class="w-full lab-slider coral-slider" />
+              <div class="flex justify-between text-[11px] font-mono font-bold text-[#0a1680]">
+                <span>1,0 m</span>
+                <span>15,0 m</span>
+                <span>35,0 m</span>
+              </div>
+            </div>
+
+            <div id="height-comparison-summary" class="retro-panel-butter p-4 text-xs sm:text-sm font-bold text-[#0a1680]">
+              Tinggi gelombang 27,5 m setara sekitar 0,86&times; tinggi menara (~32 m).
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-[#93b2f8]/30 border-2 border-[#0a1680] shadow-[4px_4px_0px_#0a1680] p-3 sm:p-4">
+              <canvas id="height-sweep-canvas" width="680" height="350" class="w-full h-[320px] sm:h-[350px] bg-[#fcfdff] rounded-xl border-2 border-[#0a1680] block" role="img" aria-label="Animasi gelombang menyapu dan menenggelamkan jerapah, rumah, kapal pesiar, dan menara"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="relativitas-deteksi" class="py-16 sm:py-24 bg-[#fbedb0]/30 text-[#0a1680] border-b-2 border-[#0a1680] w-full relative overflow-hidden">
+    <div class="full-span-container relative z-10">
+      <div class="max-w-4xl mb-8">
+        <span class="retro-pill mb-3">Bagian 5 • Sistem Deteksi Dini Tsunami (Pencegahan &amp; Peringatan Dini)</span>
+        <h2 class="font-display text-base sm:text-xl font-bold text-[#0a1680] tracking-tight leading-[1.55]">
+          Sistem Deteksi Dini Tsunami: Supaya Warga Pantai Tahu Lebih Awal &amp; <span class="text-[#d8951c] underline decoration-[#0a1680] decoration-4 underline-offset-8">Kenapa Jam Satelit Perlu Relativitas</span>?
+        </h2>
+        <p class="text-[#1e2d8c] mt-3 text-sm sm:text-base leading-relaxed">
+          Salah satu upaya pencegahan korban jiwa tsunami adalah lewat <strong>sistem deteksi dini tsunami</strong>—memantau tanda awal di laut dan lapisan atmosfer dari jauh agar warga pantai punya waktu peringatan sebelum gelombang air datang.
+        </p>
+      </div>
+
+      <div class="retro-panel-warm p-5 sm:p-7 mb-10">
+        <div class="space-y-3 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fbedb0] border border-[#0a1680] text-[#0a1680] font-mono text-xs font-bold">SISTEM PEMANTAU NYATA: NASA GUARDIAN</div>
+          <h3 class="font-display text-sm sm:text-lg font-bold text-[#0a1680]">Apa Itu NASA GUARDIAN dan Bagaimana Hubungannya dengan Relativitas Waktu?</h3>
+          <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">
+            <strong>NASA GUARDIAN</strong> (<em>GNSS-based Upper Atmospheric Realtime Disaster Information and Alert Network</em>) adalah jaringan pemantau berbasis sinyal satelit navigasi <strong>GNSS/GPS</strong> yang membaca gangguan pada lapisan <strong>ionosfer</strong> akibat gelombang atmosfer/pergerakan permukaan laut saat tsunami terjadi.
+          </p>
+          <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">
+            Karena sinyal satelit bergerak secepat cahaya (<span class="font-mono font-bold text-[#0a1680]">c = 3 &times; 10⁸ m/s</span>), informasi deteksinya melaju jauh lebih cepat daripada gelombang air tsunami. Namun jam atom di satelit dipengaruhi <strong>relativitas khusus</strong> dan <strong>relativitas umum</strong> sehingga waktunya wajib dikoreksi.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-10">
+        <div class="retro-panel p-6 space-y-3">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-[#93b2f8] border-2 border-[#0a1680] text-[#0a1680] font-mono font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <h3 class="font-display font-bold text-[#0a1680] text-xs sm:text-sm">Peringatan Dini ke Pantai</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">Sinyal satelit melesat jauh lebih cepat daripada gelombang tsunami di laut, sehingga peringatan dini bisa dikirim sebelum gelombang menggenangi pantai.</p>
+          <div class="rounded-xl bg-[#0a1680] border border-[#0a1680] text-[#fbedb0] font-mono text-xs sm:text-sm text-center py-2.5 px-3">Sinyal Satelit (c) &gt;&gt; Gelombang Air (v)</div>
+        </div>
+
+        <div class="retro-panel-warm p-6 space-y-3">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-[#f1b94c] border-2 border-[#0a1680] text-[#0a1680] font-mono font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <h3 class="font-display font-bold text-[#0a1680] text-xs sm:text-sm">Gerak Cepat &amp; Gravitasi Beda</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">Di orbit, jam satelit mengalami dua efek sekaligus: <strong>gerak cepat</strong> bikin jam terasa melambat, sedangkan <strong>gravitasi lebih lemah</strong> bikin jam terasa mempercepat.</p>
+          <div class="rounded-xl bg-[#0a1680] border border-[#0a1680] text-[#fbedb0] font-mono text-xs sm:text-sm text-center py-2.5 px-3">&Delta;t<sub>total</sub> = &Delta;t<sub>gravitasi</sub> + &Delta;t<sub>gerak</sub></div>
+        </div>
+
+        <div class="retro-panel p-6 space-y-3">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-[#fbedb0] border-2 border-[#0a1680] text-[#0a1680] font-mono font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <h3 class="font-display font-bold text-[#0a1680] text-xs sm:text-sm">Kenapa Harus Dikoreksi?</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-[#1e2d8c] leading-relaxed">Tanpa penyesuaian waktu relativitas, ketepatan waktu jam satelit bergeser sehingga hitungan jarak/posisi sinyal ikut meleset.</p>
+          <div class="rounded-xl bg-[#0a1680] border border-[#0a1680] text-[#fcfdff] font-mono text-xs sm:text-sm text-center py-2.5 px-3">Salah Jarak: &Delta;x = c &middot; &Delta;t<sub>total</sub></div>
+        </div>
+      </div>
+
+      <div class="retro-panel p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full bg-[#fbedb0] border border-[#0a1680] font-mono text-[11px] font-bold">SIMULASI INTERAKTIF • NASA GUARDIAN &amp; RELATIVITAS WAKTU</span>
+            <h3 class="font-display text-xs sm:text-base font-bold text-[#0a1680] mt-2.5">Bandingkan Deteksi Sinyal Saat Relativitas DIKOREKSI (ON) vs OFF (Meleset)</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-trigger-guardian" class="retro-btn px-3.5 py-2 rounded-xl bg-[#f1b94c] text-[#0a1680] font-mono text-xs font-bold cursor-pointer">Ulangi Kejadian</button>
+            <button type="button" id="btn-toggle-rel-simple" class="retro-btn px-3.5 py-2 rounded-xl bg-[#0a1680] text-[#fbedb0] font-mono text-xs font-bold cursor-pointer">Relativitas: DIKOREKSI (ON)</button>
+          </div>
+        </div>
+
+        <canvas id="guardian-simple-canvas" width="840" height="340" class="w-full h-[300px] sm:h-[340px] rounded-2xl border-2 border-[#0a1680] bg-[#071163] block"></canvas>
+
+        <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-[#93b2f8]/25 border-2 border-[#0a1680] p-3.5">
+            <div class="font-mono text-[11px] font-bold uppercase text-[#1e2d8c]">1. Gangguan Ionosfer (GUARDIAN)</div>
+            <p class="mt-1 font-semibold text-[#0a1680] leading-relaxed">Perubahan/getaran laut memicu riak atmosfer di ionosfer yang dipantau sinyal satelit GNSS.</p>
+          </div>
+          <div id="simple-rel-box" class="rounded-xl bg-emerald-50 border-2 border-emerald-700 p-3.5">
+            <div class="font-mono text-[11px] font-bold uppercase text-emerald-800">2. Jam Atom &amp; Relativitas</div>
+            <p id="simple-rel-desc" class="mt-1 font-semibold text-emerald-950 leading-relaxed">ON (Terkoreksi): Jam satelit selaras dengan jam Bumi sehingga posisi/waktu sinyal akurat.</p>
+          </div>
+          <div id="simple-warn-box" class="rounded-xl bg-[#fbedb0]/75 border-2 border-[#0a1680] p-3.5">
+            <div class="font-mono text-[11px] font-bold uppercase text-[#1e2d8c]">3. Hasil di Pantai</div>
+            <p id="simple-warning-status" class="mt-1 font-semibold text-[#0a1680] leading-relaxed">Peringatan dini sampai ke pantai lebih dulu saat gelombang tsunami masih di tengah laut!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mitigasi-interaktif" class="py-16 sm:py-20 border-t-2 border-[#0a1680] w-full">
+    <div class="full-span-container">
+      <div class="max-w-4xl mb-8">
+        <span class="retro-pill mb-3">Bagian 6 • Kuis &amp; Studi Kasus Mitigasi</span>
+        <h2 class="font-display text-lg sm:text-2xl font-bold text-[#0a1680] tracking-tight">Uji Kesiapsiagaan Mitigasi Tsunami</h2>
+        <p class="text-[#1e2d8c] mt-2.5 text-sm sm:text-base leading-relaxed">Pilih studi kasus di bawah ini dan tentukan keputusan mitigasi terbaik saat berada di pesisir.</p>
+      </div>
+
+      <div class="retro-panel p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex flex-wrap gap-2" id="mitigation-case-tabs">
+            <button type="button" data-case="0" class="mit-case-btn retro-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#0a1680] text-[#fbedb0] cursor-pointer">Kasus 1</button>
+            <button type="button" data-case="1" class="mit-case-btn retro-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#fcfdff] text-[#0a1680] cursor-pointer">Kasus 2</button>
+            <button type="button" data-case="2" class="mit-case-btn retro-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#fcfdff] text-[#0a1680] cursor-pointer">Kasus 3</button>
+            <button type="button" data-case="3" class="mit-case-btn retro-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#fcfdff] text-[#0a1680] cursor-pointer">Kasus 4</button>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div id="mit-score-badge" class="px-4 py-2 rounded-xl bg-[#fbedb0] border-2 border-[#0a1680] shadow-[3px_3px_0px_#0a1680] text-[#0a1680] font-mono text-xs font-bold">Skor: 0 / 4</div>
+            <button type="button" id="reset-mit-quiz-btn" class="retro-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#fcfdff] hover:bg-[#fbedb0] text-[#0a1680] font-mono text-xs font-bold cursor-pointer" title="Ulangi kuis dari awal">
+              <span aria-hidden="true">↺</span>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="mit-case-tag" class="text-xs font-mono font-bold uppercase tracking-wider text-[#0a1680] bg-[#93b2f8]/40 border border-[#0a1680] inline-block px-3 py-1 rounded-full mb-2"></div>
+        <h3 id="mit-case-title" class="font-display text-sm sm:text-lg font-bold text-[#0a1680] mb-2"></h3>
+        <p id="mit-case-story" class="text-sm sm:text-base text-[#1e2d8c] leading-relaxed mb-6"></p>
+
+        <div id="mit-options-list" class="grid sm:grid-cols-2 gap-3.5"></div>
+
+        <div id="mit-feedback-panel" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 flex items-center gap-4">
+          <div id="mit-feedback-visual" class="shrink-0 text-center"></div>
+          <div>
+            <h4 id="mit-feedback-title" class="font-display font-bold text-xs sm:text-sm mb-1.5"></h4>
+            <p id="mit-feedback-desc" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#0a1680] border-t-2 border-[#0a1680] text-[#fcfdff] py-8 text-center text-xs sm:text-sm">
+    <div class="full-span-container flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span class="font-display font-bold text-[#fbedb0]">ShoalByte Gelombang &amp; Mitigasi</span>
+      <span class="font-mono text-xs text-[#93b2f8]">Retro Futurism • Gelombang Klasik, Sistem Deteksi Dini &amp; Kesiapsiagaan Pesisir</span>
+    </div>
+  </footer>
+
+  <script>
+    const oceanDecorSVG = `
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a1680" />
+          <stop offset="100%" stop-color="#2743c9" />
+        </linearGradient>
+        <linearGradient id="waterDeepGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2743c9" />
+          <stop offset="55%" stop-color="#1224a8" />
+          <stop offset="100%" stop-color="#050c47" />
+        </linearGradient>
+        <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fbedb0" />
+          <stop offset="55%" stop-color="#f1b94c" />
+          <stop offset="100%" stop-color="#d8951c" />
+        </linearGradient>
+      </defs>
+      <rect width="600" height="360" fill="url(#skyGrad)" />
+      <circle cx="515" cy="52" r="22" fill="#fbedb0" opacity="0.9" />
+      <circle cx="515" cy="52" r="30" fill="none" stroke="#f1b94c" stroke-width="2" stroke-dasharray="4 4" />
+      <circle cx="85" cy="235" r="4" fill="#c7d8fc" opacity="0.65" />
+      <circle cx="96" cy="218" r="2.5" fill="#fcfdff" opacity="0.7" />
+      <circle cx="78" cy="210" r="3" fill="#93b2f8" opacity="0.6" />
+      <circle cx="430" cy="255" r="3.5" fill="#c7d8fc" opacity="0.6" />
+      <circle cx="442" cy="238" r="2" fill="#fcfdff" opacity="0.75" />
+      <path d="M 65 318 Q 56 296 66 278 Q 74 260 63 244" fill="none" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M 78 318 Q 88 298 77 280 Q 68 264 80 248" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" />
+      <path d="M 195 318 Q 186 299 196 282" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
+      <path d="M 415 312 Q 406 293 416 275" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" />
+      <g transform="translate(135, 248)">
+        <ellipse cx="0" cy="0" rx="13" ry="6.5" fill="#f1b94c" stroke="#0a1680" stroke-width="1.5" />
+        <polygon points="-12,0 -21,-6 -21,6" fill="#fbedb0" stroke="#0a1680" stroke-width="1.5" />
+        <circle cx="7" cy="-1.5" r="1.6" fill="#0a1680" />
+      </g>
+      <g transform="translate(385, 224) scale(-0.85, 0.85)">
+        <ellipse cx="0" cy="0" rx="13" ry="6.5" fill="#fbedb0" stroke="#0a1680" stroke-width="1.5" />
+        <polygon points="-12,0 -21,-6 -21,6" fill="#93b2f8" stroke="#0a1680" stroke-width="1.5" />
+        <circle cx="7" cy="-1.5" r="1.6" fill="#0a1680" />
+      </g>
+    `;
+
+    const tsunamiSteps = [
+      {
+        pill: "TAHAP 1 • GANGGUAN DASAR LAUT",
+        svg: `
+          <svg viewBox="0 0 600 360" class="w-full h-full">
+            ${oceanDecorSVG}
+            <path d="M 0 135 Q 75 127 150 135 T 300 135 T 450 135 T 600 135 L 600 360 L 0 360 Z" fill="url(#waterDeepGrad)" />
+            <path d="M 0 135 Q 75 127 150 135 T 300 135 T 450 135 T 600 135" fill="none" stroke="#c7d8fc" stroke-width="3.5" />
+            <polygon points="0,308 265,308 265,274 470,274 600,248 600,360 0,360" fill="url(#sandGrad)" stroke="#0a1680" stroke-width="2" />
+            <line x1="265" y1="258" x2="265" y2="352" stroke="#fbedb0" stroke-width="3" stroke-dasharray="6 5" />
+            <circle cx="265" cy="292" r="22" fill="none" stroke="#fbedb0" stroke-width="3" />
+            <circle cx="265" cy="292" r="8" fill="#f1b94c" />
+            <path d="M 325 266 L 325 224" stroke="#fbedb0" stroke-width="4" stroke-linecap="round" />
+            <polygon points="325,213 316,227 334,227" fill="#fbedb0" />
+            <text x="20" y="34" fill="#fcfdff" font-family="Silkscreen, Minecraftia, monospace" font-size="12" font-weight="700">1. Gangguan Mendadak di Dasar Laut</text>
+            <text x="294" y="296" fill="#fbedb0" font-family="Silkscreen, Minecraftia, monospace" font-size="11" font-weight="700">Pusat Gangguan</text>
+          </svg>`
+      },
+      {
+        pill: "TAHAP 2 • PERPINDAHAN MASSA AIR",
+        svg: `
+          <svg viewBox="0 0 600 360" class="w-full h-full">
+            ${oceanDecorSVG}
+            <path d="M 0 138 Q 185 138 268 92 Q 350 138 600 138 L 600 360 L 0 360 Z" fill="url(#waterDeepGrad)" />
+            <path d="M 0 138 Q 185 138 268 92 Q 350 138 600 138" fill="none" stroke="#fbedb0" stroke-width="4" />
+            <path d="M 0 308 L 265 308 L 265 274 L 470 274 L 600 248 L 600 360 L 0 360 Z" fill="url(#sandGrad)" stroke="#0a1680" stroke-width="2" />
+            <path d="M 268 258 L 268 118" stroke="#fbedb0" stroke-width="4" stroke-linecap="round" />
+            <polygon points="268,106 258,122 278,122" fill="#fbedb0" />
+            <text x="20" y="34" fill="#fcfdff" font-family="Silkscreen, Minecraftia, monospace" font-size="12" font-weight="700">2. Massa Air Laut Mengalami Perpindahan</text>
+            <text x="284" y="122" fill="#fbedb0" font-family="Silkscreen, Minecraftia, monospace" font-size="11" font-weight="700">Air Terdorong ke Atas</text>
+          </svg>`
+      },
+      {
+        pill: "TAHAP 3 • PERAMBATAN GELOMBANG",
+        svg: `
+          <svg viewBox="0 0 600 360" class="w-full h-full">
+            ${oceanDecorSVG}
+            <path d="M 0 132 Q 75 112 150 132 T 300 132 T 450 132 T 600 132 L 600 360 L 0 360 Z" fill="url(#waterDeepGrad)" />
+            <path d="M 0 132 Q 75 112 150 132 T 300 132 T 450 132 T 600 132" fill="none" stroke="#fbedb0" stroke-width="4" />
+            <path d="M 0 308 L 265 308 L 265 274 L 470 274 L 600 248 L 600 360 L 0 360 Z" fill="url(#sandGrad)" stroke="#0a1680" stroke-width="2" />
+            <path d="M 305 168 L 415 168" stroke="#f1b94c" stroke-width="4" stroke-linecap="round" />
+            <polygon points="427,168 411,159 411,177" fill="#f1b94c" />
+            <path d="M 235 168 L 125 168" stroke="#f1b94c" stroke-width="4" stroke-linecap="round" />
+            <polygon points="113,168 129,159 129,177" fill="#f1b94c" />
+            <text x="20" y="34" fill="#fcfdff" font-family="Silkscreen, Minecraftia, monospace" font-size="12" font-weight="700">3. Gelombang Merambat Membawa Energi</text>
+            <text x="215" y="156" fill="#fbedb0" font-family="Silkscreen, Minecraftia, monospace" font-size="11" font-weight="700">Arah Rambat Gelombang</text>
+          </svg>`
+      },
+      {
+        pill: "TAHAP 4 • MENCAPAI WILAYAH PANTAI",
+        svg: `
+          <svg viewBox="0 0 600 360" class="w-full h-full">
+            ${oceanDecorSVG}
+            <path d="M 0 158 L 295 158 Q 395 148 448 86 Q 486 82 515 142 L 560 176 L 0 360 Z" fill="url(#waterDeepGrad)" />
+            <path d="M 0 158 L 295 158 Q 395 148 448 86 Q 486 82 515 142" fill="none" stroke="#fbedb0" stroke-width="4.5" />
+            <circle cx="454" cy="96" r="4" fill="#fcfdff" />
+            <circle cx="465" cy="105" r="3" fill="#c7d8fc" />
+            <circle cx="445" cy="112" r="2.5" fill="#fcfdff" />
+            <polygon points="0,312 280,312 465,186 600,186 600,360 0,360" fill="url(#sandGrad)" stroke="#0a1680" stroke-width="2" />
+            <rect x="528" y="142" width="6" height="44" fill="#854d0e" />
+            <path d="M 531 144 Q 512 132 502 146 M 531 144 Q 548 130 560 144 M 531 144 Q 531 124 518 122" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" />
+            <text x="20" y="34" fill="#fcfdff" font-family="Silkscreen, Minecraftia, monospace" font-size="12" font-weight="700">4. Melambat, Tinggi Naik &amp; Menggenangi Pantai</text>
+            <text x="398" y="72" fill="#fbedb0" font-family="Silkscreen, Minecraftia, monospace" font-size="11" font-weight="700">Tinggi Meningkat</text>
+            <text x="488" y="202" fill="#0a1680" font-family="Silkscreen, Minecraftia, monospace" font-size="11" font-weight="700">Pantai</text>
+          </svg>`
+      }
+    ];
+
+    const stepBtns = document.querySelectorAll(".tsunami-step-btn");
+    const stepIllBox = document.getElementById("tsunami-step-illustration");
+    const stepPill = document.getElementById("active-step-pill");
+
+    function setTsunamiStep(idx) {
+      stepBtns.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+      const data = tsunamiSteps[idx];
+      stepPill.textContent = data.pill;
+      stepIllBox.innerHTML = data.svg;
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener("click", () => setTsunamiStep(Number(btn.dataset.step)));
+    });
+    setTsunamiStep(0);
+
+    const btnDeep = document.getElementById("btn-deep-ocean");
+    const btnShallow = document.getElementById("btn-shallow-shore");
+    const zoneBadge = document.getElementById("zone-badge");
+    const zoneHeading = document.getElementById("zone-heading");
+    const zoneText = document.getElementById("zone-text");
+    const zoneSpeed = document.getElementById("zone-speed");
+    const zoneLambda = document.getElementById("zone-lambda");
+    const zoneHeight = document.getElementById("zone-height");
+
+    btnDeep.addEventListener("click", () => {
+      btnDeep.className = "zone-toggle px-4 py-2 rounded-xl text-xs font-bold bg-[#0a1680] text-[#fbedb0] transition cursor-pointer";
+      btnShallow.className = "zone-toggle px-4 py-2 rounded-xl text-xs font-bold text-[#0a1680] hover:bg-[#fbedb0] transition cursor-pointer";
+      zoneBadge.textContent = "KARAKTERISTIK LAUT DALAM (h besar)";
+      zoneBadge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#93b2f8] border border-[#0a1680] text-[#0a1680]";
+      zoneHeading.textContent = "Tsunami sebagai Gelombang Mekanik & Perambatan di Laut Dalam";
+      zoneText.textContent = "Tsunami termasuk gelombang mekanik karena merambat melalui air sebagai mediumnya. Gangguan di dasar laut menyebabkan perpindahan massa air dan menghasilkan gelombang yang membawa energi ke berbagai arah. Di laut dalam, gelombang ini dapat merambat sangat cepat dengan ketinggian relatif kecil.";
+      zoneSpeed.textContent = "Sangat Cepat";
+      zoneLambda.textContent = "Sangat Besar";
+      zoneHeight.textContent = "Relatif Kecil";
+    });
+
+    btnShallow.addEventListener("click", () => {
+      btnShallow.className = "zone-toggle px-4 py-2 rounded-xl text-xs font-bold bg-[#0a1680] text-[#fbedb0] transition cursor-pointer";
+      btnDeep.className = "zone-toggle px-4 py-2 rounded-xl text-xs font-bold text-[#0a1680] hover:bg-[#fbedb0] transition cursor-pointer";
+      zoneBadge.textContent = "KARAKTERISTIK PERAIRAN DANGKAL & PANTAI (h kecil)";
+      zoneBadge.className = "px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#f1b94c] border border-[#0a1680] text-[#0a1680]";
+      zoneHeading.textContent = "Shoaling: Kecepatan Menurun, Panjang Memendek & Tinggi Meningkat";
+      zoneText.textContent = "Ketika mendekati pantai, kedalaman laut berkurang sehingga kecepatan gelombang menurun sesuai v = √(g·h). Dengan frekuensi tetap, penurunan kecepatan membuat panjang gelombang ikut memendek (v = λf), sementara ketinggian gelombang dapat meningkat saat memasuki perairan dangkal.";
+      zoneSpeed.textContent = "Menurun";
+      zoneLambda.textContent = "Memendek";
+      zoneHeight.textContent = "Dapat Meningkat";
+    });
+
+    const G = 9.8;
+    const depthSlider = document.getElementById("depth-slider");
+    const depthValueDisplay = document.getElementById("depth-value-display");
+    const formulaH = document.getElementById("formula-h");
+    const velMsDisplay = document.getElementById("vel-ms-display");
+    const velKmhDisplay = document.getElementById("vel-kmh-display");
+    const waveMotionNote = document.getElementById("wave-motion-note");
+    const depthPresets = document.querySelectorAll(".depth-preset");
+
+    const waveCanvas = document.getElementById("wave-motion-canvas");
+    const waveCtx = waveCanvas.getContext("2d");
+    const toggleWaveAnimBtn = document.getElementById("toggle-wave-anim-btn");
+
+    let currentDepth = 2500;
+    let currentSpeedMs = Math.sqrt(G * currentDepth);
+    let wavePhase = 0;
+    let isWaveRunning = true;
+
+    function updateVelocitySim() {
+      currentDepth = Number(depthSlider.value);
+      currentSpeedMs = Math.sqrt(G * currentDepth);
+      const speedKmh = currentSpeedMs * 3.6;
+
+      depthValueDisplay.textContent = currentDepth.toLocaleString("id-ID");
+      formulaH.textContent = currentDepth.toString();
+      velMsDisplay.textContent = `${currentSpeedMs.toFixed(2).replace(".", ",")} m/s`;
+      velKmhDisplay.textContent = `${speedKmh.toFixed(1).replace(".", ",")} km/jam`;
+
+      waveMotionNote.textContent = `Pada kedalaman ${currentDepth.toLocaleString("id-ID")} m dengan g = 9,8 m/s², kecepatan gelombang v = ${currentSpeedMs.toFixed(2)} m/s (${speedKmh.toFixed(1)} km/jam).`;
+
+      depthPresets.forEach((btn) => {
+        const isMatch = Number(btn.dataset.depth) === currentDepth;
+        btn.className = isMatch
+          ? "depth-preset px-2.5 py-1.5 rounded-xl border-2 border-[#0a1680] bg-[#fbedb0] text-xs font-bold text-[#0a1680] text-left transition cursor-pointer"
+          : "depth-preset px-2.5 py-1.5 rounded-xl border-2 border-[#0a1680] bg-[#fcfdff] hover:bg-[#fbedb0] text-xs font-semibold text-[#0a1680] text-left transition cursor-pointer";
+      });
+    }
+
+    depthSlider.addEventListener("input", updateVelocitySim);
+    depthPresets.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        depthSlider.value = btn.dataset.depth;
+        updateVelocitySim();
+      });
+    });
+
+    toggleWaveAnimBtn.addEventListener("click", () => {
+      isWaveRunning = !isWaveRunning;
+      toggleWaveAnimBtn.textContent = isWaveRunning ? "Jeda Gerak" : "Jalankan Gerak";
+    });
+
+    function drawWaveMotion() {
+      const w = waveCanvas.width;
+      const h = waveCanvas.height;
+      waveCtx.clearRect(0, 0, w, h);
+
+      const bgGrad = waveCtx.createLinearGradient(0, 0, 0, h);
+      bgGrad.addColorStop(0, "#0a1680");
+      bgGrad.addColorStop(1, "#050c47");
+      waveCtx.fillStyle = bgGrad;
+      waveCtx.fillRect(0, 0, w, h);
+
+      const norm = Math.min(1, Math.max(0, (currentDepth - 1) / 3999));
+      const visualSpeed = 0.015 + Math.sqrt(norm) * 0.14;
+      const wavelengthPx = 110 + norm * 240;
+      const amplitudePx = 22 - norm * 12;
+
+      if (isWaveRunning) {
+        wavePhase += visualSpeed;
+      }
+
+      const baseLineY = 125;
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 4) {
+        const y = baseLineY - Math.sin((x / wavelengthPx) * Math.PI * 2 - wavePhase) * amplitudePx;
+        waveCtx.lineTo(x, y);
+      }
+      waveCtx.lineTo(w, h);
+      waveCtx.closePath();
+
+      const waterGrad = waveCtx.createLinearGradient(0, baseLineY - 30, 0, h);
+      waterGrad.addColorStop(0, "rgba(147, 178, 248, 0.58)");
+      waterGrad.addColorStop(1, "rgba(241, 185, 76, 0.18)");
+      waveCtx.fillStyle = waterGrad;
+      waveCtx.fill();
+
+      waveCtx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const y = baseLineY - Math.sin((x / wavelengthPx) * Math.PI * 2 - wavePhase) * amplitudePx;
+        if (x === 0) waveCtx.moveTo(x, y);
+        else waveCtx.lineTo(x, y);
+      }
+      waveCtx.strokeStyle = "#fbedb0";
+      waveCtx.lineWidth = 3;
+      waveCtx.stroke();
+
+      waveCtx.fillStyle = "#071163";
+      waveCtx.fillRect(0, h - 42, w, 42);
+      waveCtx.fillStyle = "#fbedb0";
+      waveCtx.font = "700 12px 'Silkscreen', 'Minecraftia', monospace";
+      waveCtx.fillText(`h = ${currentDepth.toLocaleString("id-ID")} m  |  v = ${currentSpeedMs.toFixed(2)} m/s`, 18, 28);
+
+      requestAnimationFrame(drawWaveMotion);
+    }
+
+    updateVelocitySim();
+    drawWaveMotion();
+
+    const waveHeightSlider = document.getElementById("wave-height-slider");
+    const waveHeightDisplay = document.getElementById("wave-height-display");
+    const heightComparisonSummary = document.getElementById("height-comparison-summary");
+    const sweepCanvas = document.getElementById("height-sweep-canvas");
+    const sweepCtx = sweepCanvas.getContext("2d");
+    const toggleSweepAnimBtn = document.getElementById("toggle-sweep-anim-btn");
+
+    const BASELINE_Y = 300;
+    const PX_PER_METER = 6.8;
+    let currentWaveHeightM = Number(waveHeightSlider.value);
+    let sweepFrontX = 55;
+    let isSweepRunning = true;
+
+    const sceneObjects = [
+      { name: "Jerapah", sub: "~5,5 m", x: 130, heightM: 5.5, draw: drawGiraffeShape },
+      { name: "Rumah", sub: "~7 m", x: 250, heightM: 7.0, draw: drawHouseShape },
+      { name: "Kapal Pesiar", sub: "~20 m", x: 385, heightM: 20.0, draw: drawShipShape },
+      { name: "Menara", sub: "~32 m", x: 530, heightM: 32.0, draw: drawTowerShape }
+    ];
+
+    function drawGiraffeShape(ctx, heightM) {
+      const totalPx = heightM * PX_PER_METER;
+      const s = totalPx / 50;
+      ctx.save();
+      ctx.scale(s, s);
+      ctx.fillStyle = "#f1b94c";
+      ctx.strokeStyle = "#0a1680";
+      ctx.lineWidth = 2.2 / s;
+
+      [-10, -4, 4, 10].forEach((lx) => {
+        ctx.beginPath();
+        ctx.roundRect(lx - 2, -22, 4, 22, 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      ctx.roundRect(-13, -32, 26, 11, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(4, -29);
+      ctx.lineTo(9, -45);
+      ctx.lineTo(16, -45);
+      ctx.lineTo(16, -40);
+      ctx.lineTo(9, -27);
+      ctx.closePath();
+      ctx.fillStyle = "#fbedb0";
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(10, -45);
+      ctx.lineTo(9, -50);
+      ctx.moveTo(13, -45);
+      ctx.lineTo(14, -50);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHouseShape(ctx, heightM) {
+      const totalPx = heightM * PX_PER_METER;
+      const s = totalPx / 54;
+      ctx.save();
+      ctx.scale(s, s);
+      ctx.fillStyle = "#fcfdff";
+      ctx.strokeStyle = "#0a1680";
+      ctx.lineWidth = 2.2 / s;
+      ctx.fillRect(-22, -34, 44, 34);
+      ctx.strokeRect(-22, -34, 44, 34);
+
+      ctx.beginPath();
+      ctx.moveTo(-27, -34);
+      ctx.lineTo(0, -54);
+      ctx.lineTo(27, -34);
+      ctx.closePath();
+      ctx.fillStyle = "#f1b94c";
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0a1680";
+      ctx.fillRect(-6, -16, 12, 16);
+      ctx.fillStyle = "#93b2f8";
+      ctx.fillRect(-16, -26, 8, 8);
+      ctx.strokeRect(-16, -26, 8, 8);
+      ctx.fillRect(8, -26, 8, 8);
+      ctx.strokeRect(8, -26, 8, 8);
+      ctx.restore();
+    }
+
+    function drawShipShape(ctx, heightM) {
+      const totalPx = heightM * PX_PER_METER;
+      const s = totalPx / 136;
+      ctx.save();
+      ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(-46, -26);
+      ctx.lineTo(46, -26);
+      ctx.lineTo(34, 0);
+      ctx.lineTo(-34, 0);
+      ctx.closePath();
+      ctx.fillStyle = "#0a1680";
+      ctx.fill();
+
+      ctx.fillStyle = "#fcfdff";
+      ctx.strokeStyle = "#0a1680";
+      ctx.lineWidth = 2.2 / s;
+      ctx.fillRect(-30, -56, 60, 30);
+      ctx.strokeRect(-30, -56, 60, 30);
+
+      ctx.fillStyle = "#fbedb0";
+      ctx.fillRect(-18, -86, 36, 30);
+      ctx.strokeRect(-18, -86, 36, 30);
+
+      ctx.fillStyle = "#fbedb0";
+      ctx.fillRect(-9, -110, 18, 24);
+      ctx.strokeRect(-9, -110, 18, 24);
+
+      ctx.fillStyle = "#f1b94c";
+      ctx.fillRect(-4, -136, 8, 26);
+      ctx.strokeRect(-4, -136, 8, 26);
+
+      ctx.fillStyle = "#93b2f8";
+      [-20, -10, 0, 10, 20].forEach((wx) => {
+        ctx.beginPath();
+        ctx.arc(wx, -41, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawTowerShape(ctx, heightM) {
+      const totalPx = heightM * PX_PER_METER;
+      const s = totalPx / 218;
+      ctx.save();
+      ctx.scale(s, s);
+      ctx.fillStyle = "#93b2f8";
+      ctx.strokeStyle = "#0a1680";
+      ctx.lineWidth = 2.2 / s;
+      ctx.beginPath();
+      ctx.roundRect(-13, -172, 26, 172, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#0a1680";
+      ctx.fillRect(-18, -186, 36, 14);
+
+      ctx.strokeStyle = "#f1b94c";
+      ctx.lineWidth = 3.5 / s;
+      ctx.beginPath();
+      ctx.moveTo(0, -186);
+      ctx.lineTo(0, -214);
+      ctx.stroke();
+
+      ctx.fillStyle = "#f1b94c";
+      ctx.strokeStyle = "#0a1680";
+      ctx.lineWidth = 1.8 / s;
+      ctx.beginPath();
+      ctx.arc(0, -216, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "#0a1680";
+      ctx.lineWidth = 2.2 / s;
+      [-136, -92, -48].forEach((ly) => {
+        ctx.beginPath();
+        ctx.moveTo(-13, ly);
+        ctx.lineTo(13, ly);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function getWaveSurfaceYAt(x) {
+      const wavePx = Math.max(4, currentWaveHeightM * PX_PER_METER);
+      const crestY = BASELINE_Y - wavePx;
+      const distBehind = sweepFrontX - x;
+      if (distBehind <= 0) {
+        return BASELINE_Y;
+      }
+      const rampWidth = 95;
+      if (distBehind < rampWidth) {
+        const t = distBehind / rampWidth;
+        const smooth = t * t * (3 - 2 * t);
+        return BASELINE_Y - wavePx * smooth;
+      }
+      const ripple = Math.sin((distBehind - rampWidth) * 0.045) * Math.min(7, wavePx * 0.1);
+      return crestY + ripple;
+    }
+
+    function drawHeightSweepScene() {
+      const w = sweepCanvas.width;
+      const h = sweepCanvas.height;
+      sweepCtx.clearRect(0, 0, w, h);
+
+      sweepCtx.fillStyle = "#fcfdff";
+      sweepCtx.fillRect(0, 0, w, h);
+
+      sweepCtx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+      sweepCtx.fillStyle = "#0a1680";
+      sweepCtx.textAlign = "right";
+      [5, 10, 15, 20, 25, 30, 35].forEach((m) => {
+        const y = BASELINE_Y - m * PX_PER_METER;
+        if (y >= 16) {
+          sweepCtx.fillText(`${m}m`, 40, y + 3);
+          sweepCtx.strokeStyle = "rgba(10, 22, 128, 0.14)";
+          sweepCtx.lineWidth = 1;
+          sweepCtx.beginPath();
+          sweepCtx.moveTo(46, y);
+          sweepCtx.lineTo(658, y);
+          sweepCtx.stroke();
+        }
+      });
+
+      sceneObjects.forEach((obj) => {
+        const surfaceYAtObj = getWaveSurfaceYAt(obj.x);
+
+        sweepCtx.save();
+        sweepCtx.translate(obj.x, BASELINE_Y);
+        obj.draw(sweepCtx, obj.heightM);
+        sweepCtx.restore();
+
+        if (surfaceYAtObj < BASELINE_Y - 1) {
+          sweepCtx.save();
+          sweepCtx.beginPath();
+          sweepCtx.rect(obj.x - 65, surfaceYAtObj, 130, BASELINE_Y - surfaceYAtObj + 5);
+          sweepCtx.clip();
+
+          sweepCtx.translate(obj.x, BASELINE_Y);
+          obj.draw(sweepCtx, obj.heightM);
+
+          sweepCtx.fillStyle = "rgba(10, 22, 128, 0.42)";
+          sweepCtx.fillRect(-65, -250, 130, 255);
+          sweepCtx.restore();
+        }
+
+        sweepCtx.textAlign = "center";
+        sweepCtx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+        sweepCtx.fillStyle = "#0a1680";
+        sweepCtx.fillText(obj.name, obj.x, BASELINE_Y + 16);
+        sweepCtx.font = "600 9px 'Silkscreen', 'Minecraftia', monospace";
+        sweepCtx.fillStyle = "#1e2d8c";
+        sweepCtx.fillText(obj.sub, obj.x, BASELINE_Y + 29);
+      });
+
+      sweepCtx.save();
+      sweepCtx.beginPath();
+      sweepCtx.moveTo(45, BASELINE_Y);
+      for (let x = 45; x <= 658; x += 4) {
+        sweepCtx.lineTo(x, getWaveSurfaceYAt(x));
+      }
+      sweepCtx.lineTo(658, BASELINE_Y);
+      sweepCtx.closePath();
+
+      const waveGrad = sweepCtx.createLinearGradient(0, BASELINE_Y - currentWaveHeightM * PX_PER_METER, 0, BASELINE_Y);
+      waveGrad.addColorStop(0, "rgba(147, 178, 248, 0.72)");
+      waveGrad.addColorStop(1, "rgba(10, 22, 128, 0.90)");
+      sweepCtx.fillStyle = waveGrad;
+      sweepCtx.fill();
+
+      sweepCtx.beginPath();
+      for (let x = 45; x <= 658; x += 4) {
+        const y = getWaveSurfaceYAt(x);
+        if (x === 45) sweepCtx.moveTo(x, y);
+        else sweepCtx.lineTo(x, y);
+      }
+      sweepCtx.strokeStyle = "#f1b94c";
+      sweepCtx.lineWidth = 3;
+      sweepCtx.stroke();
+      sweepCtx.restore();
+
+      sweepCtx.strokeStyle = "#0a1680";
+      sweepCtx.lineWidth = 3;
+      sweepCtx.beginPath();
+      sweepCtx.moveTo(45, BASELINE_Y);
+      sweepCtx.lineTo(658, BASELINE_Y);
+      sweepCtx.stroke();
+
+      const topWaveY = BASELINE_Y - currentWaveHeightM * PX_PER_METER;
+      sweepCtx.font = "700 11px 'Silkscreen', 'Minecraftia', monospace";
+      sweepCtx.fillStyle = "#0a1680";
+      sweepCtx.textAlign = "right";
+      sweepCtx.fillText(`H = ${currentWaveHeightM.toFixed(1).replace(".", ",")} m`, 650, Math.max(20, Math.min(BASELINE_Y - 12, topWaveY - 8)));
+
+      if (isSweepRunning) {
+        sweepFrontX += 2.2;
+        if (sweepFrontX > 760) {
+          sweepFrontX = 55;
+        }
+      }
+
+      requestAnimationFrame(drawHeightSweepScene);
+    }
+
+    function updateHeightComparison() {
+      currentWaveHeightM = Number(waveHeightSlider.value);
+      waveHeightDisplay.textContent = currentWaveHeightM.toFixed(1).replace(".", ",");
+
+      let objName = "jerapah dewasa (~5,5 m)";
+      let ratio = currentWaveHeightM / 5.5;
+      if (currentWaveHeightM >= 26) {
+        objName = "menara (~32 m)";
+        ratio = currentWaveHeightM / 32;
+      } else if (currentWaveHeightM >= 13.5) {
+        objName = "kapal pesiar (~20 m)";
+        ratio = currentWaveHeightM / 20;
+      } else if (currentWaveHeightM >= 6.2) {
+        objName = "rumah (~7 m)";
+        ratio = currentWaveHeightM / 7;
+      }
+
+      heightComparisonSummary.textContent = `Tinggi gelombang ${currentWaveHeightM.toFixed(1).replace(".", ",")} m setara sekitar ${ratio.toFixed(2).replace(".", ",")}× tinggi ${objName}.`;
+    }
+
+    toggleSweepAnimBtn.addEventListener("click", () => {
+      isSweepRunning = !isSweepRunning;
+      toggleSweepAnimBtn.textContent = isSweepRunning ? "Jeda / Jalan Gelombang" : "Lanjutkan Gelombang";
+    });
+
+    waveHeightSlider.addEventListener("input", updateHeightComparison);
+    updateHeightComparison();
+    drawHeightSweepScene();
+
+    (function () {
+      const canvas = document.getElementById("guardian-simple-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const btnTrigger = document.getElementById("btn-trigger-guardian");
+      const btnToggleRel = document.getElementById("btn-toggle-rel-simple");
+      const relBox = document.getElementById("simple-rel-box");
+      const warnBox = document.getElementById("simple-warn-box");
+      const relDesc = document.getElementById("simple-rel-desc");
+      const warnStatus = document.getElementById("simple-warning-status");
+
+      let relCorrected = true;
+      let t = 0.35;
+      let lastTime = performance.now();
+
+      function resetSim() {
+        t = 0;
+      }
+
+      function drawSatellite(cx, cy, tiltRad, accentColor) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tiltRad);
+
+        ctx.fillStyle = "#93b2f8";
+        ctx.strokeStyle = "#fcfdff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-42, -7, 22, 14, 2);
+        ctx.roundRect(20, -7, 22, 14, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = accentColor;
+        ctx.beginPath();
+        ctx.roundRect(-18, -11, 36, 22, 4);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, 11);
+        ctx.lineTo(0, 18);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawWarningTower(x, baseY, isAlertActive, isLateDanger) {
+        ctx.save();
+        ctx.fillStyle = "#fcfdff";
+        ctx.strokeStyle = "#0a1680";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x - 10, baseY - 38, 20, 38, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#0a1680";
+        ctx.fillRect(x - 4, baseY - 13, 8, 13);
+
+        const lampColor = isLateDanger ? "#fb7185" : (isAlertActive ? "#4ade80" : "#93b2f8");
+        ctx.fillStyle = lampColor;
+        ctx.beginPath();
+        ctx.arc(x, baseY - 46, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (isAlertActive || isLateDanger) {
+          ctx.strokeStyle = lampColor;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(x, baseY - 46, 13 + Math.sin(t * 24) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function renderFrame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        t += dt * 0.22;
+        if (t > 1) t = 0;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const sky = ctx.createLinearGradient(0, 0, 0, 245);
+        sky.addColorStop(0, "#071163");
+        sky.addColorStop(1, "#1224a8");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, 245);
+
+        const ionoY = 82;
+        const ionoH = 42;
+        ctx.fillStyle = "rgba(147, 178, 248, 0.18)";
+        ctx.fillRect(0, ionoY, w, ionoH);
+        ctx.strokeStyle = "rgba(199, 216, 252, 0.5)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, ionoY);
+        ctx.lineTo(w, ionoY);
+        ctx.moveTo(0, ionoY + ionoH);
+        ctx.lineTo(w, ionoY + ionoH);
+        ctx.stroke();
+
+        ctx.fillStyle = "#c7d8fc";
+        ctx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("IONOSFER (Dipantau NASA GUARDIAN via GNSS)", 16, ionoY + 14);
+
+        const seaY = 245;
+        const shoreX = w * 0.72;
+
+        const seaGrad = ctx.createLinearGradient(0, seaY, 0, h);
+        seaGrad.addColorStop(0, "#1d36b8");
+        seaGrad.addColorStop(1, "#050c47");
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, seaY, shoreX + 35, h - seaY);
+
+        const landGrad = ctx.createLinearGradient(0, seaY - 32, 0, h);
+        landGrad.addColorStop(0, "#fbedb0");
+        landGrad.addColorStop(0.55, "#f1b94c");
+        landGrad.addColorStop(1, "#d8951c");
+        ctx.fillStyle = landGrad;
+        ctx.strokeStyle = "#0a1680";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(shoreX, seaY);
+        ctx.quadraticCurveTo(shoreX + 55, seaY - 20, w, seaY - 26);
+        ctx.lineTo(w, h);
+        ctx.lineTo(shoreX, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        const sourceX = w * 0.18;
+        ctx.fillStyle = "#fbedb0";
+        ctx.strokeStyle = "#0a1680";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sourceX, seaY, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+        ctx.fillStyle = "#fbedb0";
+        ctx.fillText("Sumber Tsunami", sourceX - 42, h - 10);
+
+        ctx.strokeStyle = "#fbedb0";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let dx = -44; dx <= 44; dx += 3) {
+          const rx = sourceX + dx;
+          const ry = ionoY + 30 + Math.sin(dx * 0.17 - t * 18) * 5;
+          if (dx === -44) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.stroke();
+
+        const waveProgress = relCorrected
+          ? Math.min(0.66, t * 0.85)
+          : Math.min(1.0, t * 1.35);
+
+        const waveFrontX = sourceX + waveProgress * (shoreX + 45 - sourceX);
+        const waveHeightPx = 12 + waveProgress * 22;
+
+        ctx.fillStyle = "rgba(251, 237, 176, 0.30)";
+        ctx.strokeStyle = "#fbedb0";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(sourceX, seaY);
+        ctx.quadraticCurveTo(waveFrontX - 28, seaY - waveHeightPx * 1.3, waveFrontX, seaY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#fbedb0";
+        ctx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+        ctx.fillText("Gelombang Tsunami", Math.max(18, Math.min(shoreX - 135, waveFrontX - 48)), seaY - waveHeightPx - 10);
+
+        const towerX = w * 0.88;
+        const towerBaseY = seaY - 21;
+
+        if (relCorrected) {
+          const satX = w * 0.45;
+          const satY = 44;
+          drawSatellite(satX, satY, 0, "#f1b94c");
+
+          ctx.fillStyle = "#fcfdff";
+          ctx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+          ctx.fillText("SATELIT GNSS • RELATIVITAS ON (TERKOREKSI)", 16, 22);
+
+          const sigP = Math.min(1, t * 3.2);
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(sourceX, ionoY + 26);
+          ctx.lineTo(satX, satY + 14);
+          ctx.lineTo(towerX, towerBaseY - 46);
+          ctx.stroke();
+
+          const dotX = sigP < 0.5
+            ? sourceX + (satX - sourceX) * (sigP * 2)
+            : satX + (towerX - satX) * ((sigP - 0.5) * 2);
+          const dotY = sigP < 0.5
+            ? (ionoY + 26) + ((satY + 14) - (ionoY + 26)) * (sigP * 2)
+            : (satY + 14) + ((towerBaseY - 46) - (satY + 14)) * ((sigP - 0.5) * 2);
+
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          const warningOn = sigP >= 0.85;
+          drawWarningTower(towerX, towerBaseY, warningOn, false);
+
+          if (warningOn) {
+            const boxW = 248;
+            const boxX = w - boxW - 14;
+            const boxY = 14;
+            ctx.fillStyle = "#0a1680";
+            ctx.strokeStyle = "#4ade80";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, 30, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#86efac";
+            ctx.font = "700 9.5px 'Silkscreen', 'Minecraftia', monospace";
+            ctx.fillText("PERINGATAN DINI NYALA DULUAN!", boxX + 12, boxY + 18);
+          }
+        } else {
+          const driftTilt = 0.24 + Math.sin(t * 8) * 0.08;
+          const satX = w * 0.45;
+          const satY = 44;
+          drawSatellite(satX, satY, driftTilt, "#fb7185");
+
+          ctx.fillStyle = "#fda4af";
+          ctx.font = "700 10px 'Silkscreen', 'Minecraftia', monospace";
+          ctx.fillText("SATELIT GNSS • RELATIVITAS OFF (SINYAL LAMBAT!)", 16, 22);
+
+          ctx.strokeStyle = "#fb7185";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(sourceX, ionoY + 26);
+          ctx.lineTo(satX, satY + 14);
+          ctx.lineTo(towerX, towerBaseY - 46);
+          ctx.stroke();
+
+          const sigP = Math.min(1, t * 0.62);
+          const dotX = sigP < 0.5
+            ? sourceX + (satX - sourceX) * (sigP * 2)
+            : satX + (towerX - satX) * ((sigP - 0.5) * 2);
+          const dotY = sigP < 0.5
+            ? (ionoY + 26) + ((satY + 14) - (ionoY + 26)) * (sigP * 2)
+            : (satY + 14) + ((towerBaseY - 46) - (satY + 14)) * ((sigP - 0.5) * 2);
+
+          ctx.fillStyle = "#fb7185";
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          const tsunamiHitShore = waveFrontX >= shoreX - 5;
+          drawWarningTower(towerX, towerBaseY, false, tsunamiHitShore);
+
+          if (tsunamiHitShore) {
+            const boxW = 264;
+            const boxX = w - boxW - 14;
+            const boxY = 14;
+            ctx.fillStyle = "#450a0a";
+            ctx.strokeStyle = "#fb7185";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, 30, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#fda4af";
+            ctx.font = "700 9.5px 'Silkscreen', 'Minecraftia', monospace";
+            ctx.fillText("TSUNAMI TIBA DULUAN (TERLAMBAT!)", boxX + 12, boxY + 18);
+          }
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      function applyRelativityModeUI() {
+        if (relCorrected) {
+          btnToggleRel.textContent = "Relativitas: DIKOREKSI (ON)";
+          btnToggleRel.className = "retro-btn px-3.5 py-2 rounded-xl bg-[#0a1680] text-[#fbedb0] font-mono text-xs font-bold cursor-pointer";
+
+          relBox.className = "rounded-xl bg-emerald-50 border-2 border-emerald-700 p-3.5";
+          relBox.querySelector("div").className = "font-mono text-[11px] font-bold uppercase text-emerald-800";
+          relDesc.className = "mt-1 font-semibold text-emerald-950 leading-relaxed";
+          relDesc.textContent = "ON (Terkoreksi): Jam satelit selaras dengan jam Bumi sehingga posisi/waktu sinyal akurat.";
+
+          warnBox.className = "rounded-xl bg-[#fbedb0]/75 border-2 border-[#0a1680] p-3.5";
+          warnStatus.textContent = "Peringatan dini sampai ke pantai lebih dulu saat gelombang tsunami masih di tengah laut!";
+        } else {
+          btnToggleRel.textContent = "Relativitas: OFF (Meleset)";
+          btnToggleRel.className = "retro-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white font-mono text-xs font-bold cursor-pointer";
+
+          relBox.className = "rounded-xl bg-rose-50 border-2 border-rose-700 p-3.5";
+          relBox.querySelector("div").className = "font-mono text-[11px] font-bold uppercase text-rose-800";
+          relDesc.className = "mt-1 font-semibold text-rose-950 leading-relaxed";
+          relDesc.textContent = "OFF (Tanpa Koreksi): Jam satelit bergeser sehingga estimasi meleset dan peringatan terlambat.";
+
+          warnBox.className = "rounded-xl bg-rose-50 border-2 border-rose-700 p-3.5";
+          warnStatus.textContent = "Tanpa koreksi relativitas, bacaan melenceng sehingga gelombang tsunami bisa tiba lebih dulu ke pantai!";
+        }
+      }
+
+      btnTrigger.addEventListener("click", resetSim);
+      btnToggleRel.addEventListener("click", () => {
+        relCorrected = !relCorrected;
+        t = 0.05;
+        applyRelativityModeUI();
+      });
+
+      applyRelativityModeUI();
+      requestAnimationFrame(renderFrame);
+    })();
+
+    const mitigationCases = [
+      {
+        tag: "Studi Kasus 1 • Tanda Alam & Evakuasi Mandiri",
+        title: "Gempa Kuat Lebih dari 20 Detik & Air Laut Surut Jauh",
+        story: "Kamu sedang di pantai ketika gempa kuat terasa lebih dari 20 detik, lalu air laut tiba-tiba surut jauh. Apa keputusan paling tepat?",
+        options: [
+          "Menunggu peringatan resmi dari BMKG sebelum mulai bergerak",
+          "Berlindung di bangunan terdekat di tepi pantai yang tampak kokoh",
+          "Pulang dulu mengambil dokumen dan barang berharga, baru mengungsi",
+          "Segera menuju tempat tinggi atau menjauhi pantai tanpa menunggu peringatan resmi"
+        ],
+        correct: 3,
+        rightFeedback: "Gempa kuat dan lama serta air laut yang surut mendadak adalah tanda alam tsunami. Waktu sangat terbatas, jadi evakuasi mandiri harus segera dimulai tanpa menunggu peringatan resmi. Bangunan di tepi pantai tidak aman, dan mengambil barang hanya membuang waktu berharga.",
+        wrongFeedback: "Gempa kuat dan lama serta air laut yang surut mendadak adalah tanda alam tsunami. Waktu sangat terbatas, jadi evakuasi mandiri harus segera dimulai tanpa menunggu peringatan resmi. Bangunan di tepi pantai tidak aman, dan mengambil barang hanya membuang waktu berharga."
+      },
+      {
+        tag: "Studi Kasus 2 • Rangkaian Gelombang Susulan",
+        title: "Kembali ke Rumah Setelah Gelombang Pertama yang Kecil",
+        story: "Setelah gelombang pertama yang kecil, sebagian warga kembali ke rumah karena mengira tsunami sudah berakhir. Mengapa keputusan ini berisiko?",
+        options: [
+          "Karena tinggi gelombang pertama menentukan tinggi seluruh gelombang berikutnya",
+          "Karena tsunami adalah rangkaian gelombang, dan gelombang berikutnya bisa lebih besar",
+          "Karena gelombang susulan hanya terjadi jika ada gempa susulan",
+          "Karena rumah yang terkena gelombang pertama pasti langsung roboh"
+        ],
+        correct: 1,
+        rightFeedback: "Tsunami terdiri dari beberapa gelombang dengan jeda beberapa menit hingga jam. Gelombang terbesar sering kali bukan yang pertama. Warga baru boleh kembali setelah ada pernyataan aman dari otoritas.",
+        wrongFeedback: "Tsunami terdiri dari beberapa gelombang dengan jeda beberapa menit hingga jam. Gelombang terbesar sering kali bukan yang pertama. Warga baru boleh kembali setelah ada pernyataan aman dari otoritas."
+      },
+      {
+        tag: "Studi Kasus 3 • Tsunami Earthquake (Pangandaran 2006)",
+        title: "Guncangan Terasa Lemah Namun Tsunami Sangat Merusak",
+        story: "Pada tsunami Pangandaran 2006, guncangan gempa terasa relatif lemah, namun tsunami yang datang sangat merusak. Kesimpulan mitigasi yang paling tepat?",
+        options: [
+          "Gempa dengan guncangan lemah dipastikan tidak memicu tsunami",
+          "Peringatan dini cukup mengandalkan guncangan yang dirasakan warga",
+          "Guncangan lemah bukan jaminan aman; tanda alam dan peringatan dini tetap harus diperhatikan",
+          "Pantai selatan Jawa tidak berpotensi tsunami karena berhadapan dengan laut lepas"
+        ],
+        correct: 2,
+        rightFeedback: "Gempa jenis \"tsunami earthquake\" dapat menimbulkan tsunami besar dengan guncangan yang terasa lemah di darat. Karena itu edukasi harus mencakup semua tanda: guncangan, surutnya air laut, suara gemuruh, dan peringatan dini.",
+        wrongFeedback: "Gempa jenis \"tsunami earthquake\" dapat menimbulkan tsunami besar dengan guncangan yang terasa lemah di darat. Karena itu edukasi harus mencakup semua tanda: guncangan, surutnya air laut, suara gemuruh, dan peringatan dini."
+      },
+      {
+        tag: "Studi Kasus 4 • Pemicu Non-Tektonik (Selat Sunda 2018)",
+        title: "Tsunami Akibat Longsoran Gunung Anak Krakatau",
+        story: "Tsunami Selat Sunda 2018 dipicu longsoran Gunung Anak Krakatau, bukan gempa tektonik besar. Mengapa ini menjadi tantangan bagi peringatan dini?",
+        options: [
+          "Karena sensor gempa tidak mendeteksi pemicu non-tektonik seperti longsoran tubuh gunung api",
+          "Karena tsunami akibat gunung api merambat lebih lambat sehingga tidak perlu peringatan",
+          "Karena alat pengukur muka air laut tidak dapat mencatat gelombang tsunami gunung api",
+          "Karena Selat Sunda tidak termasuk wilayah yang dipantau sistem peringatan apa pun"
+        ],
+        correct: 0,
+        rightFeedback: "Peringatan dini tsunami di Indonesia banyak bergantung pada data gempa. Pemicu non-tektonik seperti longsoran gunung api tidak memberi sinyal gempa yang memadai. Solusinya adalah menambah sensor muka air laut, memperkuat pemantauan gunung api, dan edukasi tanda alam.",
+        wrongFeedback: "Peringatan dini tsunami di Indonesia banyak bergantung pada data gempa. Pemicu non-tektonik seperti longsoran gunung api tidak memberi sinyal gempa yang memadai. Solusinya adalah menambah sensor muka air laut, memperkuat pemantauan gunung api, dan edukasi tanda alam."
+      }
+    ];
+
+    const trumpetGraphic = `
+      <svg width="60" height="60" viewBox="0 0 64 64" class="mx-auto" aria-hidden="true">
+        <polygon points="10,26 28,22 28,42 10,38" fill="#16a34a" />
+        <polygon points="28,22 48,12 48,52 28,42" fill="#22c55e" />
+        <rect x="48" y="10" width="5" height="44" rx="2" fill="#15803d" />
+        <rect x="20" y="38" width="4" height="10" rx="1" fill="#14532d" />
+        <line x1="53" y1="14" x2="60" y2="8" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+        <line x1="55" y1="32" x2="62" y2="32" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+        <line x1="53" y1="50" x2="60" y2="56" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    `;
+
+    const sadGraphic = `
+      <svg width="60" height="60" viewBox="0 0 64 64" class="mx-auto" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="#fee2e2" stroke="#dc2626" stroke-width="3" />
+        <circle cx="23" cy="26" r="3.2" fill="#991b1b" />
+        <circle cx="41" cy="26" r="3.2" fill="#991b1b" />
+        <path d="M 21 44 Q 32 35 43 44" fill="none" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 18 31 Q 16 36 18 39" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+    `;
+
+    const mitCaseBtns = document.querySelectorAll(".mit-case-btn");
+    const mitCaseTag = document.getElementById("mit-case-tag");
+    const mitCaseTitle = document.getElementById("mit-case-title");
+    const mitCaseStory = document.getElementById("mit-case-story");
+    const mitOptionsList = document.getElementById("mit-options-list");
+    const mitFeedbackPanel = document.getElementById("mit-feedback-panel");
+    const mitFeedbackVisual = document.getElementById("mit-feedback-visual");
+    const mitFeedbackTitle = document.getElementById("mit-feedback-title");
+    const mitFeedbackDesc = document.getElementById("mit-feedback-desc");
+    const mitScoreBadge = document.getElementById("mit-score-badge");
+    const resetMitQuizBtn = document.getElementById("reset-mit-quiz-btn");
+
+    let activeCaseIdx = 0;
+    const answersState = {};
+
+    function refreshMitScore() {
+      let total = 0;
+      Object.values(answersState).forEach((st) => {
+        if (st.isRight) total += 1;
+      });
+      mitScoreBadge.textContent = `Skor: ${total} / ${mitigationCases.length}`;
+    }
+
+    function renderMitCase(idx) {
+      activeCaseIdx = idx;
+      mitCaseBtns.forEach((btn, i) => {
+        btn.className = i === idx
+          ? "mit-case-btn retro-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#0a1680] text-[#fbedb0] cursor-pointer"
+          : "mit-case-btn retro-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#fcfdff] text-[#0a1680] cursor-pointer";
+      });
+
+      const c = mitigationCases[idx];
+      mitCaseTag.textContent = c.tag;
+      mitCaseTitle.textContent = c.title;
+      mitCaseStory.textContent = c.story;
+      mitOptionsList.innerHTML = "";
+      mitFeedbackPanel.className = "hidden mt-6 rounded-2xl p-4 sm:p-5 border-2 flex items-center gap-4";
+
+      const saved = answersState[idx];
+      const letters = ["A", "B", "C", "D"];
+
+      c.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "p-4 rounded-2xl border-2 text-left text-xs sm:text-sm font-semibold flex items-start gap-3 transition cursor-pointer ";
+        let badgeCls = "w-7 h-7 rounded-lg bg-[#93b2f8] border border-[#0a1680] text-[#0a1680] font-mono font-bold flex items-center justify-center shrink-0";
+
+        if (saved) {
+          if (optIdx === c.correct) {
+            cls += "border-emerald-700 bg-emerald-100 text-emerald-950 shadow-[3px_3px_0px_#15803d]";
+            badgeCls = "w-7 h-7 rounded-lg bg-emerald-600 border border-emerald-900 text-white font-mono font-bold flex items-center justify-center shrink-0";
+          } else if (optIdx === saved.chosen && !saved.isRight) {
+            cls += "border-rose-700 bg-rose-100 text-rose-950 shadow-[3px_3px_0px_#be123c]";
+            badgeCls = "w-7 h-7 rounded-lg bg-rose-600 border border-rose-900 text-white font-mono font-bold flex items-center justify-center shrink-0";
+          } else {
+            cls += "border-[#0a1680]/60 bg-[#fcfdff] text-[#0a1680]";
+          }
+        } else {
+          cls += "border-[#0a1680] bg-[#fcfdff] hover:bg-[#fbedb0]/60 text-[#0a1680] shadow-[3px_3px_0px_#93b2f8]";
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span class="${badgeCls}">${letters[optIdx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          answersState[idx] = { chosen: optIdx, isRight: optIdx === c.correct };
+          refreshMitScore();
+          renderMitCase(idx);
+        });
+        mitOptionsList.appendChild(btn);
+      });
+
+      if (saved) {
+        mitFeedbackPanel.classList.remove("hidden");
+        if (saved.isRight) {
+          mitFeedbackPanel.className = "mt-6 rounded-2xl p-4 sm:p-5 border-2 border-emerald-700 shadow-[4px_4px_0px_#15803d] flex items-center gap-4 bg-emerald-100 text-emerald-950";
+          mitFeedbackVisual.innerHTML = `${trumpetGraphic}<div class="text-lg mt-0.5">🎺🎉</div>`;
+          mitFeedbackTitle.textContent = "Jawaban Benar!";
+          mitFeedbackDesc.textContent = c.rightFeedback;
+        } else {
+          mitFeedbackPanel.className = "mt-6 rounded-2xl p-4 sm:p-5 border-2 border-rose-700 shadow-[4px_4px_0px_#be123c] flex items-center gap-4 bg-rose-100 text-rose-950";
+          mitFeedbackVisual.innerHTML = `${sadGraphic}<div class="text-lg mt-0.5">😢</div>`;
+          mitFeedbackTitle.textContent = "Kurang Tepat — Coba Perhatikan Lagi";
+          mitFeedbackDesc.textContent = c.wrongFeedback;
+        }
+      }
+    }
+
+    resetMitQuizBtn.addEventListener("click", () => {
+      Object.keys(answersState).forEach((k) => delete answersState[k]);
+      refreshMitScore();
+      renderMitCase(0);
+    });
+
+    mitCaseBtns.forEach((btn) => {
+      btn.addEventListener("click", () => renderMitCase(Number(btn.dataset.case)));
+    });
+    renderMitCase(0);
+  </script>
+</body>
+</html>
